@@ -7,12 +7,16 @@ There are still some issues to be resolved before the platform can be fully oper
 **What have been tried**:
 * Mount `/var/lib/docker/volumes` to the shared space. Failed with permission denied error due to Docker daemon always runs as root. Changing the ownership of the private space is also not possible with `operation not permitted`error. `mount --bind` has also been tried without success.
 * Proxy the NFS mounting by creating an NFS Server with Docker. This is done based on [this project](https://github.com/ErezHorev/dockerized_nfs_server). It was thought that the permission can somehow be reconfigure by launching a new NFS server, which means full access to the exports configuration `/etc/exports`. Unfortunately, the same problem remains, permission denied. 
+* Mount shared space to the notebook container and create a user with the same uid and gid as the owner of this shared space. It works if the parent directory is mounted, but it doesn't with a message `Permission denied, access denied by server while mounting <nfs directory>`
 
 
 ## Change the user inside the NB
 **Background**: each user that has successfully logged in will be 'given' a workspace for storing any resulting or meta-processing information.
 
 **Problem**: the user that is created by default in the notebook workspace is called `jovyan`, which is non-representative to the project. This needs to be changed to `esdc`.
+
+**What have been tried**: 
+* `jupyterhub/singleuser`, which is the base image of `cablab/singleuser-python`, has a new base image called `jupyter/base-notebook` that allows an injection of NB user, NB UID, and NB GID through environment variable set in `jupyterhub_config.py`. An attempt has been made to rebuild `cablab/singleuser-python` so that it uses this new base image, but it failed because `gridtools` library clashes with python 3.6.
 
 ## Deployment documentation
 The following tasks need to be added on the Wiki:
