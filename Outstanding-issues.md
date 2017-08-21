@@ -5,7 +5,7 @@ There are still some issues to be resolved before the platform can be fully oper
 **Problem**: the private space has been made available to each VM through NFS server without the `no_root_squash` attribute. As a result, mounting a directory owned by root to this space is not possible.
 
 **What have been tried**:
-* Mount `/var/lib/docker/volumes` to the shared space. Failed with permission denied error due to Docker daemon always runs as root. Changing the ownership of the private space is also not possible with `operation not permitted`error. `mount --bind` has also been tried without success.
+* Mount `/var/lib/docker/volumes` to the shared space. Failed with error message `Error starting daemon: chown /var/lib/docker/volumes: operation not permitted`. Changing the ownership of the private space is also not possible with `operation not permitted`error. `mount --bind` has also been tried with resulting error message `Error starting daemon: chown /var/lib/docker/volumes: operation not permitted`.
 * Proxy the NFS mounting by creating an NFS Server with Docker. This is done based on [this project](https://github.com/ErezHorev/dockerized_nfs_server). It was thought that the permission can somehow be reconfigured by launching a new NFS server, which means full access to the exports configuration `/etc/exports`. Unfortunately, the same problem remains, permission denied. 
 * Mount shared space to the notebook container and create a user with the same uid and gid as the owner of this shared space. It works if the parent directory is mounted, but it doesn't with a message `Permission denied, access denied by server while mounting <nfs directory>`
 
