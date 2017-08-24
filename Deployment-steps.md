@@ -63,7 +63,16 @@ networks:
       driver_opts:
          com.docker.network.driver.mtu: 1450
 ```
-
+### Firewall
+For environments protected by Firewall, the following port numbers need to be allowed.
+* Port **7946** TCP/UDP for container network discovery.
+* Port **4789** TCP/UDP for the container overlay network.
+* TCP port **2377** for cluster management communications.
+* TCP and UDP port **2049** for NFS server.
+* TCP and UDP port **111** for rpcbind/sunrpc (for NFS).
+* TCP **8081** presumably for the notebook server to communicate with the hub (need more information)
+* TCP **8888** presumably to communicate with the notebook server (need more information)
+* TCP **443** for the HTTPS connection to the hub
 
 ## Swarm configuration
 
