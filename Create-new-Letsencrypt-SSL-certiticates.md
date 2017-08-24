@@ -32,7 +32,7 @@ sudo cp /etc/letsencrypt/archive/cablab.earthsystemdatacube.net/privkey1.pem [ju
 docker stack deploy --compose-file docker-compose.yml jupyterhub
 ```
 
-## Check if the new certificate has been used
+## Check if the new certificate has been used by Jupyterhub
 With Chrome: 
 * go to the Jupyterhub URL
 * Click `F12`
