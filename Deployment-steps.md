@@ -30,9 +30,43 @@ sudo systemctl enable docker
 ```
 
 ## Environment specific configuration
+### EODC
+EODC Openstack seems to use lower Maximum Transmission Unit (MTU) values and Docker container does not infer this value. As a result, connection to https sites always failed. Extra configuration when starting up Docker daemon is needed ([link1](https://stackoverflow.com/questions/35300497/docker-container-not-connecting-to-https-endpoints) [link2](https://rahulait.wordpress.com/2016/02/28/modifying-default-mtu-for-docker-containers/))
+```bash
+sudo cp /lib/systemd/system/docker.service /etc/systemd/system/docker.service
+sudo vim /etc/systemd/system/docker.service
+	# modify "ExecStart=/usr/bin/dockerd -H fd://" to "ExecStart=/usr/bin/docker daemon -H fd:// --mtu=1450"
+sudo systemctl daemon-reload
+sudo service docker restart
+```
+Unfortunately, that is not enough. The default `docker_gwbridge`(which is used as a default swarm network) had been created with the default MTU value (1500). This has to be deleted and re-created.
+```bash
+sudo apt-get install bridge-utils
+sudo service docker stop
+sudo ifconfig docker_gwbridge down
+sudo brctl delbr docker_gwbridge
+brctl show docker_gwbridge # to see if docker_gwbridge has been removed, should have this message "can't get info No such device"
+sudo service docker start
+# at this point, the docker_gwbridge is somehow automatically created. Try removing it
+# First remove the attached container(s) to this network. See: https://docs.docker.com/engine/swarm/networking/#customize-the-docker_gwbridge
+docker network disconnect -f docker_gwbridge gateway_ingress-sbox
+docker network rm docker_gwbridge
+docker network create --subnet 172.18.0.0/16 --opt com.docker.network.bridge.name=docker_gwbridge --opt com.docker.network.bridge.enable_icc=false --opt com.docker.network.bridge.enable_ip_masquerade=true --opt com.docker.network.driver.mtu=1450 docker_gwbridge
+sudo service docker restart
+```
+Finally, the following options needs to be added to `docker-compose.yml`. 
+```
+networks:
+   swarmnet:
+   docker_gwbridge:
+      driver: bridge
+      driver_opts:
+         com.docker.network.driver.mtu: 1450
+```
 
 
 ## Swarm configuration
+
 
 ## Jupyterhub configuration
 
