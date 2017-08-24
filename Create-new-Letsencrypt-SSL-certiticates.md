@@ -1,0 +1,42 @@
+## SSL certificate generation and deployment
+Here is how to create new SSL certificates in the case of first time installation or expiry of the old certificates.
+#### Install certbot
+
+More comprehensive information can be found [here](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-1-install-certbot).
+```bash
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt-get install certbot
+```
+#### Stop running Jupyterhub service
+```bash
+docker stack rm jupyterhub
+```
+
+#### Create certificate
+```bash
+sudo certbot certonly #choose standalone
+```
+
+#### Copy the new certificate files
+```bash
+mkdir [jupyterhub-swarm dir]/secrets/attic
+mv [jupyterhub-swarm dir]/secrets/jupyterhub.crt [jupyterhub-swarm dir]/secrets/attic/jupyterhub.crt.20170824
+mv [jupyterhub-swarm dir]/secrets/jupyterhub.key [jupyterhub-swarm dir]/secrets/attic/jupyterhub.key.20170824
+sudo cp /etc/letsencrypt/archive/cablab.earthsystemdatacube.net/cert1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.crt
+sudo cp /etc/letsencrypt/archive/cablab.earthsystemdatacube.net/privkey1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.key
+```
+
+#### Start Jupyterhub service
+```bash
+docker stack deploy --compose-file docker-compose.yml jupyterhub
+```
+
+## Check if the new certificate has been used
+With Chrome: 
+* go to the Jupyterhub URL
+* Click `F12`
+* Click `Security` tab and click `View Certificate`
+* The new certificate should have an expiry date 3 months from the generation date
+
+NOTE: sometimes the Jupyterhub session is cached and it still shows the old certificate. In this case, try `Ctrl`+`Shift`+`R` to force refresh the page. When that still does not work, try Incognito mode.
