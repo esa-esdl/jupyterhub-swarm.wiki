@@ -31,10 +31,10 @@ There are still some issues to be resolved before the platform can be fully oper
 * an [issue](https://github.com/cassinyio/SwarmSpawner/issues/20) has been reported
 
 
-## Deployment documentation
+## Deployment documentation - SOLVED
 The following tasks need to be added on the Wiki:
-- [ ] Architecture
-- [ ] Deployment instruction
+- [x] Architecture
+- [x] Deployment instruction
 
 ## Repository tidy-up
 - [ ] move the spawner and authenticator into the repository and make them submodules
