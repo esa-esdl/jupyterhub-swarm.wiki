@@ -1,6 +1,6 @@
 ## SSL certificate renewal and deployment
 
-Make sure that certbot is installed in the machine. Follow this instruction for the installation steps.
+Make sure that certbot is installed in the machine. Follow [this instruction](archive/cablab.earthsystemdatacube.net) for the installation steps.
 
 #### Stop running Jupyterhub service
 ```bash
