@@ -26,6 +26,13 @@ mv [jupyterhub-swarm dir]/secrets/jupyterhub.key [jupyterhub-swarm dir]/secrets/
 sudo cp /etc/letsencrypt/archive/cablab.earthsystemdatacube.net/cert1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.crt
 sudo cp /etc/letsencrypt/archive/cablab.earthsystemdatacube.net/privkey1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.key
 ```
+Note: make sure that the right certs are copied (eg. look at the date)
+
+#### Build a new Jupyterhub image
+```bash
+docker rmi jupyterhub
+docker build -f Dockerfile.jupyterhub -t jupyterhub .
+```
 
 #### Start Jupyterhub service
 ```bash
