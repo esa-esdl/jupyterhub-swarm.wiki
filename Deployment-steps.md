@@ -108,7 +108,7 @@ vim .env
 # generate certs --> see https://github.com/CAB-LAB/jupyterhub-swarm/wiki/Create-new-Letsencrypt-SSL-certiticates
 # generate cookie_secret 
 openssl rand -hex 32 > cookie_secret
-vim create userlist file
+vim userlist
     # example: 
     # user1 admin
     # user2
