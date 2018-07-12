@@ -1,5 +1,5 @@
 # Objective
-The objective of this activity is to understand the capability of Jupyterhub platform that has been configured in Open Telekom Cloud (OTC) infrastructure as a dry-run of a similar (but at larger scale) [ESA Summer School](http://eoscience4society.esa.int/EOSS18/index.php) in Frascati. 
+The objective of this activity is to understand the capability of Jupyterhub platform that has been configured in Open Telekom Cloud (OTC) infrastructure as a dry-run of [ESA Summer School](http://eoscience4society.esa.int/EOSS18/index.php) early August in Frascati. 
 
 # Participants
 * Researchers at MPI BGC Jena
