@@ -5,7 +5,7 @@ The objective of this activity is to understand the capability of Jupyterhub pla
 * Researchers at MPI BGC Jena
 * Developers at BC
 
-Expected total participants: 10
+Expected total participants: 8
 
 # Procedures
 ## Pre-requisites
