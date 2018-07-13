@@ -16,7 +16,7 @@ Expected total participants: 8
 ** If this is your first time logging in to the platform, you will be asked to enter your GitHub credentials
 ** Otherwise, you will be redirected to the home page
 * Upon successful login, you will be redirected to the main page of Jupyterlab, where you will see three directories (on the directory navigation panel on the left-hand side): **datacube**, **shared-nb**, and **workspace**. 
-* Go to **shared-nb** > **Python ** directory, you will see Notebook files named **ESDL Stress Test.ipynb** and **ESDL Stress Test with Zarr.ipynb**. Download both of them by right clicking them and press *Download*. 
+* Go to **shared-nb** > **Python** directory, you will see Notebook files named **ESDL Stress Test.ipynb** and **ESDL Stress Test with Zarr.ipynb**. Download both of them by right clicking them and press *Download*. 
 * Navigate yourself to the home/workspace directory. 
 * Upload the two Notebook files in this directory by dragging them or by using upload button at the top of the file navigation panel. 
 ** It is essential that the notebooks are run in the workspace directory, where users have read and write access, unlike in shared-nb directory. 
