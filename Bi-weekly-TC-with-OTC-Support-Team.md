@@ -1,3 +1,22 @@
+## Monday, 17.07.18
+
+### Attendees
+* Ralf Schönweiler (T-Systems)
+* Markus-Georg Hauschild (T-Systems)
+* Wei Hong Jin (Huawei)
+* Hans Permana
+
+### Discussion points
+* **Introduction to ESDL Project by HP**
+* **Autoscaling in CCE for Jupyterhub. How does it work?**
+  App Manager can be used to govern this. WHJ is not sure if [Cluster Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler) is used under the hood. He will check with the developer team. WHJ will also try himself to install Jupyterhub on Kubernetes using the instruction [here](http://zero-to-jupyterhub.readthedocs.io/en/latest/setup-jupyterhub.html)
+* **The current Kubernetes version in CCE cluster is 1.7. Is there a plan to upgrade it to the newer version?**
+  WHJ stated that it would be updated to 1.8 by the end of this year. The use of 1.10 or 1.11 is however possible in two ways: 1) patch the current CCE container with the desired version or 2) use ECS and set up Kubernetes cluster manually. WHJ will come back in a week to provide more information for both approaches
+* **Monitoring of ECS is missing information about RAM usage**
+  WHJ (and possibly RS) to talk with the technical team and to find more information about this
+* **Financial API to check the current usage. Is there such thing?**
+  RS: in principle yes, there is a development of this feature, but not sure if it is already released. RS to check with the technical team.
+
 ## Monday, 28.05.18
 
 ### Attendees
