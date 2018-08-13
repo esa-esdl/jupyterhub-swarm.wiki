@@ -15,7 +15,7 @@ docker stack rm jupyterhub
 
 #### Create certificate
 ```bash
-sudo certbot certonly #choose standalone
+sudo certbot certonly #choose standalone, and then enter the domain name
 ```
 
 #### Copy the new certificate files
@@ -23,8 +23,8 @@ sudo certbot certonly #choose standalone
 mkdir [jupyterhub-swarm dir]/secrets/attic
 mv [jupyterhub-swarm dir]/secrets/jupyterhub.crt [jupyterhub-swarm dir]/secrets/attic/jupyterhub.crt.20170824
 mv [jupyterhub-swarm dir]/secrets/jupyterhub.key [jupyterhub-swarm dir]/secrets/attic/jupyterhub.key.20170824
-sudo cp /etc/letsencrypt/archive/cablab.earthsystemdatacube.net/cert1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.crt
-sudo cp /etc/letsencrypt/archive/cablab.earthsystemdatacube.net/privkey1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.key
+sudo cp /etc/letsencrypt/archive/jupyterhub.earthsystemdatalab.net/cert1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.crt
+sudo cp /etc/letsencrypt/archive/jupyterhub.earthsystemdatalab.net/privkey1.pem [jupyterhub-swarm dir]/secrets/jupyterhub.key
 ```
 Note: make sure that the right certs are copied (eg. look at the date)
 
