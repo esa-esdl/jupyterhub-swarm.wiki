@@ -9,6 +9,7 @@
 
 ## Cons
 * Complex to install for developers. It requires system admin know-how
+* Different cloud provider has different version of Kubernetes installed, which sometimes makes it tricky when following an instruction
 
 # Docker Swarm
 ## Pros
