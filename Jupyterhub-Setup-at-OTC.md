@@ -1,5 +1,5 @@
 # Overview
-The purpose of this Jupyterhub system is to provide an environment where each registered user can have their own Jupyter Notebook and access Earth System Data Lab(ESDL) datacube using the pre-installed Python, Julia, or R API. 
+The purpose of this Jupyterhub system is to provide an environment where each registered user can have their own Jupyter Notebook and access Earth System Data Lab (ESDL) datacube using the pre-installed Python, Julia, or R API. 
 # Architecture
 [[images/architecture.png]]
 # Hardware resources
