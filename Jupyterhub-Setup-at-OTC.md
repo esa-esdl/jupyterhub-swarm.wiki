@@ -3,6 +3,7 @@ The purpose of this Jupyterhub system is to provide an environment where each re
 # Architecture
 [[images/jupyterhub-otc-component-diagram.png]]
 # Hardware resources
+[[images/jupyterhub-otc-resource-diagram.png]]
 At the moment, there are two VMs that form the system:
 ### Jupyterhub server
 * 2 cores
