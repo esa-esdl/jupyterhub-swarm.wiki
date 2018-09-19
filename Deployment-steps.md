@@ -105,8 +105,8 @@ git clone https://github.com/CAB-LAB/jupyterhub-swarm.git
 cd jupyterhub-swarm
 mv .env.example .env
 vim .env
-# generate certs --> see https://github.com/CAB-LAB/jupyterhub-swarm/wiki/Create-new-Letsencrypt-SSL-certiticates
-# generate cookie_secret 
+# generate certs --> see https://github.com/esa-esdl/jupyterhub-swarm/wiki/Create-new-Letsencrypt-SSL-certiticates
+# generate cookie_secret (A 64-byte cryptographically secure randomly generated string used to sign values of secure cookies set by the hub)
 openssl rand -hex 32 > cookie_secret
 vim userlist
     # example: 
@@ -119,7 +119,7 @@ docker stack deploy --compose-file docker-compose.yml jupyterhub
 ```
 
 ## Notebook images
-On the worker node, run the following:
+Run the following on worker node to download notebook container (it will take a while)
 ```bash
-docker pull cablab/r-nb:6cff03c
+docker pull quay.io/esdc/singleuser-r-nb:0.5.2
 ```
