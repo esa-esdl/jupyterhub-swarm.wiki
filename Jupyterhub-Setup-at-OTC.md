@@ -4,15 +4,7 @@ The purpose of this Jupyterhub system is to provide an environment where each re
 [[images/jupyterhub-otc-component-diagram.png]]
 # Hardware resources
 [[images/jupyterhub-otc-resource-diagram.png]]
-At the moment, there are two VMs that form the system:
-### Jupyterhub server
-* 2 cores
-* 8 GB RAM
-* 100 GB storage
-### Node 1
-* 8 cores
-* 64 GB RAM
-* 100 GB storage
+Our current state (19.09.18) of Jupyterhub system at OTC is reflected in the image above. Two node workers are running 24/7. Additional nodes are manually added when more users are anticipated.
 
 # Technology stack
 ### Operating system
