@@ -1,4 +1,4 @@
-## SSL Cert not generated
+## SSL Cert not generated (fixed)
 **UPDATE-16.10.18: the issue does not occur anymore. Possibly it was caused by some changes on the Kubernetes installed in the cluster, since we tried it in an Alpha Cluster**
 
 Using exactly the same https properties in `config.yaml`, suddenly (15.10.18) the SSL certificate was not generated. As a result, when accessing https://jupyterhub-gcp.earthsystemdatalab.net, a security warning popped up saying that the SSL certificate is invalid. 
