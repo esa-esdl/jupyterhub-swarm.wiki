@@ -1,3 +1,17 @@
+## SSL Cert not generated
+Using exactly the same https properties in `config.yaml`, suddenly (15.10.18) the SSL certificate was not generated. As a result, when accessing https://jupyterhub-gcp.earthsystemdatalab.net, a security warning popped up saying that the SSL certificate is invalid. 
+
+Strangely, no error message was generated during the `autohttps` and `proxy` pods creation. 
+
+Here is the https config in config.yaml file:
+```
+https:
+    hosts:
+        - jupyterhub-gcp.earthsystemdatalab.net
+    letsencrypt:
+        contactEmail: "admin@earthsystemdatalab.net"
+```
+
 ## Unable to use R notebook image
 This is due to containerd error. Strangely, this happened only after changing to alpha edition of kubernetes in GCP. The problem happens at the image puller. After successfully pulling image from the repository, it seems to be unable to unpack the image with the following error message:
 ```
@@ -95,3 +109,5 @@ Events:
 
 **k8s version**: 1.10.7-gke.6 (alpha enabled) at GCP  
 **Docker image**: quay.io/esdc/singleuser-r-nb:0.5.2
+
+**NOTE**: it works fine in normal (non-alpha-enabled) GKE cluster (1.9.7-gke.6)
