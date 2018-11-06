@@ -9,6 +9,7 @@ sudo apt-get update
 sudo apt-get install certbot
 ```
 #### Stop running Jupyterhub service
+Before executing the command below, make sure that there are no active users on the platform. This can be done by going to the admin page of the platform and check the `Last seen` time. The best is to do it outside business hours. 
 ```bash
 docker stack rm jupyterhub
 ```
