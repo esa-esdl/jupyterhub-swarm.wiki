@@ -105,7 +105,7 @@ now create a new GitHub OAuth app to get the Client ID and Client Secret. This i
 On the Server node, run the following:
 ```bash
 cd ~
-git clone https://github.com/CAB-LAB/jupyterhub-swarm.git
+git clone https://github.com/esa-esdl/jupyterhub-swarm.git
 cd jupyterhub-swarm
 mv .env.example .env
 vim .env
