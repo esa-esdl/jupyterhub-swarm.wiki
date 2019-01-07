@@ -7,7 +7,6 @@
 * Add new user to userlist assuring that the user will reppear after a server restart (`vim/nano [jupyterhub-swarm dir]/userlist`)
 * Send an email to the said user using the email template located at ESDL Project directory
 
-
 **Deleting a new user**:
 * Mark the user as deleted in the ESDL user list spreadsheet in ESDL Project directory (\\bcserver2\fs1\projects\ongoin\ESDL)
 * Browse to the jupyterhub [admin page](https://jupyterhub.earthsystemdatalab.net/hub/admin)
@@ -17,7 +16,8 @@
 * Send an email to the user specifying the reasons for the removal from the user list
 
 **Refreshing the jupyterhub node**:
-You might want to test whether users reappear after a jupyterhub node restart/rebuild. PLease be aware that this will interrupt users that are logged in to the datalab. Use, therefore, with care.
+
+You might want to test whether users reappear after a jupyterhub node restart/rebuild. Please be aware that this will interrupt users that are logged in to the datalab. Use this recipe, therefore, with care.
 
 * Make sure no user notebook services are running (by running `docker service ls`)
 * Stop jupyterhub service `docker stack rm jupyterhub`
