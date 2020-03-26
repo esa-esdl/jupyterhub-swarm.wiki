@@ -3,9 +3,14 @@
 * Add this new user to the ESDL user list spreadsheet in ESDL Project directory (\\bcserver2\fs1\projects\ongoin\ESDL)
 * Browse to the jupyterhub [admin page](https://jupyterhub.earthsystemdatalab.net/hub/admin)
 * Add the user to the jupyterhub using the 'add users' button in the top left corner
-* Login to the jupyterhub server (80.158.3.253, user user ubuntu and esdl certificate)
+* Login to the jupyterhub server (80.158.3.253, user ubuntu and esdl certificate)
 * Add new user to userlist assuring that the user will reppear after a server restart (`vim/nano [jupyterhub-swarm dir]/userlist`)
-* Send an email to the said user using the email template located at ESDL Project directory
+* Send an email to the said user using the email template located at ESDL Project directory  
+
+EDIT:
+Currently this additional step is necessary: 
+* Login to the nfs server (192.168.1.25, user ubuntu and esdl certificate)
+* change directory to `cd /data/workspaces` and make directory with `mkdir username`
 
 **Deleting a new user**:
 * Mark the user as deleted in the ESDL user list spreadsheet in ESDL Project directory (\\bcserver2\fs1\projects\ongoin\ESDL)
